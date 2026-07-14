@@ -9,9 +9,19 @@ import { useEffect } from 'react';
  */
 
 interface NexusTheme {
-  /** Drives the launcher bubble gradient and accent color. */
+  mode?: 'light' | 'dark' | 'system' | string;
+  /** Launcher icon, panel header, buttons, focus rings. */
   primaryColor?: string;
-  mode?: 'light' | 'dark' | string;
+  /** Assistant avatar, badges, gradients, typing dots. */
+  accentColor?: string;
+  /** Optional second gradient stop (defaults to accentColor). */
+  secondaryAccentColor?: string;
+  /** User message bubble (defaults to a shade of accentColor). */
+  userBubbleColor?: string;
+  /** Chat surface background. */
+  backgroundColor?: string;
+  /** Corner radius for controls/cards. */
+  borderRadius?: string;
 }
 
 interface NexusInitOptions {
@@ -35,18 +45,23 @@ declare global {
   }
 }
 
-const WIDGET_SRC = 'http://localhost:8080/nexus-v2-demos/widget/nexus-v2-chat-widget.js';
+const WIDGET_SRC = 'https://nexus-dev.esoftsols.com/nexus-v2-demos/widget/nexus-v2-chat-widget.js';
 
 const nexusConfig: NexusInitOptions = {
-  apiBaseUrl: 'http://localhost:3000',
+  apiBaseUrl: 'https://nexus-dev-api.esoftsols.com',
   apiKey: import.meta.env.VITE_NEXUS_API_KEY,
-  agentId: 1,
+  agentId: 18,
   clientApp: 'jazzcash-clone',
-  dedicatedRoute: 'http://localhost:8080/nexus-v2/chat',
+  dedicatedRoute: 'https://nexus-dev.esoftsols.com/nexus-v2/chat',
   defaultMode: 'launcher',
   theme: {
-    primaryColor: '#ED1C24', // JazzCash brand red — launcher bubble + accents
     mode: 'light',
+    primaryColor: '#ED1C24', // JazzCash brand red — launcher, header, buttons, focus
+    accentColor: '#F6A51F', // JazzCash gold — avatar, badges, typing dots, gradient start
+    secondaryAccentColor: '#ED1C24', // gold→red flame gradient, echoing the logo/hero
+    userBubbleColor: '#ED1C24', // user messages in brand red
+    backgroundColor: '#FFFFFF', // bright white chat surface
+    borderRadius: '1rem', // matches the app's rounded-card language
   },
 };
 
